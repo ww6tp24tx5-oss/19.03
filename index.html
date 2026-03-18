@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тобі послання ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --midnight: #0f172a;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Зіркове небо */
+        #stars-container {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* Золоті іскри */
+        .sparkle {
+            position: fixed;
+            top: -20px;
+            color: var(--gold);
+            user-select: none;
+            pointer-events: none;
+            z-index: 10;
+            animation: fall var(--duration) linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Сторінки */
+        #page1, #page2 {
+            transition: all 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+        #page2 {
+            display: none;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        .hidden-page {
+            opacity: 0 !important;
+            transform: scale(0.9) translateY(-50px) !important;
+            pointer-events: none;
+        }
+        .active-page {
+            display: flex !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        /* Конверт */
+        .envelope-box {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .seal {
+            background: linear-gradient(45deg, #b8860b, #d4af37, #f7e08b);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Лист */
+        .letter-content {
+            background: #fdfbf7;
+            color: #1e293b;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            border-top: 5px solid var(--gold);
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(to bottom, #f7e08b, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="stars-container"></div>
+
+    <!-- СТОРІНКА 1 -->
+    <section id="page1" class="relative min-h-screen flex flex-col items-center justify-center text-center px-6">
+        <div class="z-20 envelope-box p-12 md:p-20 rounded-[3rem] max-w-lg relative overflow-hidden group">
+            
+            <div class="mb-12 flex justify-center">
+                <div class="relative flex items-center justify-center">
+                    <div class="absolute w-20 h-20 bg-gold/10 rounded-full animate-ping"></div>
+                    <div class="seal w-16 h-16 rounded-full flex items-center justify-center z-10">
+                        <i data-lucide="heart" fill="white" stroke="white" size="24"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <h1 class="text-3xl md:text-5xl font-serif font-bold text-white mb-16 leading-relaxed">
+                Хочу, щоб ти завжди памʼятала, …
+            </h1>
+            
+            <button onclick="revealLetter()" 
+                    class="relative overflow-hidden px-12 py-5 bg-transparent border border-gold text-gold rounded-full font-semibold tracking-[0.2em] uppercase text-xs hover:bg-gold hover:text-midnight transition-all duration-500 shadow-lg shadow-gold/10">
+                Що ти найййй…
+            </button>
+        </div>
+    </section>
+
+    <!-- СТОРІНКА 2 -->
+    <section id="page2" class="relative min-h-screen flex flex-col items-center px-6 py-16">
+        
+        <div class="max-w-4xl w-full mb-16 relative">
+            <div class="letter-content rounded-2xl p-8 md:p-16 relative">
+                <div class="flex items-center gap-4 mb-10 text-slate-400 border-b border-slate-100 pb-4">
+                    <i data-lucide="sparkles" size="18" class="text-gold"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.4em]">Особисте послання</span>
+                </div>
+                
+                <!-- ТЕКСТ З ПРИКМЕТНИКАМИ -->
+                <div class="text-sm md:text-lg text-slate-700 leading-relaxed font-medium tracking-tight text-center uppercase">
+                    <p class="mb-10">
+                        ААЙПРЕКРАСНІША, НЕЙМОВІРНА, ОСОБЛИВА, ЧАРІВНА, НІЖНА, СИЛЬНА, СМІЛИВА, СВІТЛА, ЩИРА, ГЛИБОКА, МУДРА, ЧУТЛИВА, ТЕПЛА, СОНЯЧНА, НАТХНЕННА, ДИВОВИЖНА, НЕПОВТОРНА, СПРАВЖНЯ, ВІДКРИТА, ВИТОНЧЕНА, ГРАЦІЙНА, МАГНЕТИЧНА, ЧАРІВЛИВА, ПРЕКРАСНА ДУШЕЮ, СПОВНЕНА СВІТЛА, ЖИВА, НАДИХАЮЧА, ВІЛЬНА, ПРИРОДНА, СТИЛЬНА, ЯСКРАВА, ДОБРА, ЩЕДРА, ТУРБОТЛИВА, УВАЖНА, НІЖНА ДУШЕЮ, ЖІНОЧНА, ЕЛЕГАНТНА, ГАРМОНІЙНА, СПОКІЙНА, ЕНЕРГІЙНА, ПРОМЕНИСТА, ТЕПЛА СЕРЦЕМ, ДОБРА ДУШЕЮ, ЩАСЛИВА, СМІЛИВА МРІЯТИ, СИЛЬНА ДУХОМ, ВІДВЕРТА, СВІТЛА ДУМКАМИ, МИЛА, ЧАРІВНА УСМІШКОЮ, НАДЗВИЧАЙНА, КРЕАТИВНА, ЦІКАВА, РОЗУМНА, МУДРА СЕРЦЕМ, ЛАСКАВА, НІЖНА СЕРЦЕМ, НАТХНЕННА ЖИТТЯМ, ЛЕГКА, ВІЛЬНОДУМНА, КАЗКОВА, СОНЯЧНА ДУШЕЮ, ЧАРІВНА ПРИСУТНІСТЮ, СПРАВЖНЯ У ВСЬОМУ, ОСОБЛИВА ДЛЯ СВІТУ, НЕПОВТОРНА У СВОЇЙ КРАСІ, ГЛИБОКА ДУШЕЮ, ПРОМЕНИСТА, МАГІЧНА....
+                    </p>
+                    
+                    <div class="pt-12 border-t border-slate-100 mt-10">
+                        <p class="font-serif font-bold text-slate-900 text-3xl md:text-5xl not-italic tracking-tight text-center normal-case mb-4">
+                            Ти мій Світ
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-12 flex justify-center">
+                    <div class="w-12 h-12 seal rounded-full opacity-30 flex items-center justify-center">
+                        <i data-lucide="heart" fill="white" stroke="white" size="16"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ФІНАЛ -->
+        <div class="text-center py-16 w-full relative z-10">
+            <div class="mb-8 text-gold flex justify-center gap-2">
+                <i data-lucide="star" fill="currentColor" size="16" class="animate-pulse"></i>
+                <i data-lucide="star" fill="currentColor" size="16"></i>
+                <i data-lucide="star" fill="currentColor" size="16" class="animate-pulse"></i>
+            </div>
+            
+            <h2 class="text-5xl md:text-8xl font-serif font-bold text-white mb-6 tracking-tight">
+                Я люблю тебе ❤️
+            </h2>
+            
+            <p class="text-4xl md:text-6xl text-gradient-gold font-serif italic mb-16">
+                Максим
+            </p>
+            
+            <button onclick="window.scrollTo({top:0, behavior:'smooth'})" 
+                    class="text-slate-500 hover:text-gold transition-colors text-[10px] uppercase tracking-[0.5em] flex items-center gap-4 mx-auto font-bold">
+                <span class="w-8 h-px bg-slate-800"></span>
+                Повернутися до початку
+                <span class="w-8 h-px bg-slate-800"></span>
+            </button>
+        </div>
+
+    </section>
+
+    <script>
+        lucide.createIcons();
+
+        // Створення зірок
+        const starsContainer = document.getElementById('stars-container');
+        function initStars() {
+            for (let i = 0; i < 120; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                star.style.animationDelay = Math.random() * 5 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Створення золотих іскорок
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            const size = Math.random() * 12 + 8;
+            sparkle.style.fontSize = size + 'px';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 4 + 4;
+            sparkle.style.setProperty('--duration', duration + 's');
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), duration * 1000);
+        }
+
+        // Логіка перемикання сторінок
+        function revealLetter() {
+            const p1 = document.getElementById('page1');
+            const p2 = document.getElementById('page2');
+            
+            p1.classList.add('hidden-page');
+            
+            for(let i=0; i<35; i++) {
+                setTimeout(createSparkle, i * 30);
+            }
+
+            setTimeout(() => {
+                p1.style.display = 'none';
+                p2.classList.add('active-page');
+                window.scrollTo(0, 0);
+                lucide.createIcons();
+            }, 1000);
+        }
+
+        initStars();
+        setInterval(createSparkle, 900);
+    </script>
+</body>
+</html>
+
